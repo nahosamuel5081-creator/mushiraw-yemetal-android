@@ -1,6 +1,6 @@
 # ለጌታ መምጣት የተዘጋጁ ሙሽሮች (Mushiraw Yemetal)
 
-ለወጣት ፕሮቴስታንት ክርስቲያኖች የተዘጋጀ የቅድመ ጋብቻ ምክር፣ ጭውውትና የAndroid መተግበሪያ ይዘት Repository።
+በጌታ ለሆኑ ወጣቶች የተዘጋጀ የቅድመ ጋብቻ ምክር፣ ጭውውትና የAndroid መተግበሪያ ይዘት Repository።
 
 ## ዋና ፋይሎች
 - `app/src/main/assets/mushiraw_yemetal_content_2.json` — የ6ቱ ሞጁሎች፣ ትምህርቶች፣ የ5ቱ የፍቅር ቋንቋዎች፣ የአደገኛ ምልክቶች ዝርዝርና የዲጂታል ቃል ኪዳኖች ሙሉ የJSON ይዘት።
