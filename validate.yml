@@ -1,0 +1,33 @@
+name: Validate Mushiraw Yemetal JSON & Project
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate JSON structure and required keys
+        run: |
+          python3 -c '
+          import json
+          with open("app/src/main/assets/mushiraw_yemetal_content_2.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+          assert "appInfo" in data, "Missing appInfo"
+          assert len(data.get("modules", [])) == 6, "Expected 6 modules"
+          assert len(data.get("fiveLoveLanguages", [])) == 5, "Expected 5 love languages"
+          assert len(data.get("redFlagsChecklist", [])) >= 6, "Missing red flags"
+          assert len(data.get("digitalPledges", [])) >= 6, "Missing digital pledges"
+          print("JSON validation passed successfully!")
+          '
